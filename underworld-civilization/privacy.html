@@ -15,18 +15,25 @@
 </head>
 <body><main>
 <h1>プライバシーポリシー（無限地下文明）</h1>
-<p class="muted">最終更新日：2026年11月28日</p>
+<p class="muted">最終更新日：2026年11月29日</p>
 <p>このポリシーは、ゲーム「無限地下文明」（英語名 Underworld Civilization、以下「本アプリ」）で扱う情報について説明します。運営者：<b>個人開発スタジオ（KOJINKAIHATSU STUDIO）</b></p>
 
 <h2>1. 本アプリが保存する情報</h2>
-<p>ゲームの進行データ（セーブデータ、設定、実績、言語の選択）は、お使いの端末の中だけに保存されます。運営者のサーバーへ送信することはありません。アカウント登録はなく、運営者が氏名・メールアドレス・電話番号などを集めることもありません。</p>
+<p>ゲームの進行データ（セーブデータ、設定、実績、言語の選択）は、お使いの端末の中に保存されます。アカウント登録はなく、運営者が氏名・メールアドレス・電話番号などを集めることもありません。</p>
+<p>次の2つを利用者が自分で選んだときだけ、運営者のサーバー（Cloudflare Workers を利用）へ送信します。</p>
+<ul>
+<li><b>データの引き継ぎ</b>：「コードを発行」を押したときに、セーブデータを送ります。新しい端末で受け取られるか、7日たつと消えます。</li>
+<li><b>製品版コード</b>：コードを入力したときに、コードと端末のID（元に戻せない形に変換したもの）を送ります。1つのコードを使える台数（3台まで）を数えるためだけに使います。</li>
+</ul>
+<p>サーバーには IP アドレスなどのアクセス記録を残していません。</p>
 
 <h2>2. 広告（リワード広告）</h2>
 <p>本アプリの無料体験版では、利用者が「広告を見て続ける」を自分で選んだときだけ動画広告を表示します。広告の配信には Unity Technologies の広告サービス「LevelPlay」（Unity Ads などの広告ネットワークを含む）を使用します。</p>
 <p>広告の配信・効果測定・不正防止のため、これらのサービスは端末の広告ID、IPアドレス、端末やOSの種類、おおまかな位置（国・地域）、広告の表示・操作の記録などを収集する場合があります。詳しくは <a href="https://unity.com/legal/privacy-policy">Unity プライバシーポリシー</a> をご確認ください。広告IDは端末の設定からリセットしたり、パーソナライズ広告をオフにしたりできます。製品版を購入すると広告は表示されません。</p>
 
-<h2>3. 製品版の購入（アプリ内購入）</h2>
-<p>製品版の購入は Google Play のアプリ内購入で行われます。支払いの処理は Google Play が行い、運営者が支払い情報を受け取ることはありません。<a href="https://policies.google.com/privacy">Google プライバシーポリシー</a> もご確認ください。</p>
+<h2>3. 製品版の購入</h2>
+<p>アンドロイド版の製品版は Google Play のアプリ内購入で購入できます。支払いの処理は Google Play が行います（<a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>）。</p>
+<p>ブラウザでは、決済サービス Stripe を通じて製品版コードを購入できます。支払いの処理は Stripe が行います（<a href="https://stripe.com/jp/privacy">Stripe プライバシーポリシー</a>）。運営者が受け取るのは支払いが済んだかどうかだけで、カード番号などの支払い情報を受け取ることはありません。</p>
 
 <h2>ブラウザ版</h2>
 <p>ブラウザ版（https://kami-tools-box.com/underworld-civilization/）は無料の体験版で、広告は表示しません。進行データはお使いのブラウザの保存領域（IndexedDB）にだけ保存されます。ホスティングサービス（GitHub Pages）は通常のアクセスログ（IPアドレスなど）を記録する場合があります。</p>
@@ -35,7 +42,7 @@
 <p>本アプリは13歳以上の方を対象としています。13歳未満の子どもから意図的に情報を集めることはありません。未成年の方が購入をする場合は、保護者の同意を得てください。</p>
 
 <h2>5. データの削除</h2>
-<p>アプリをアンインストールすると、端末内のデータはすべて消えます。運営者側に保存しているデータはありません。広告サービスが扱うデータについては、上記の各社ポリシーをご確認ください。</p>
+<p>アプリをアンインストールすると、端末内のデータはすべて消えます。運営者側に残るのは、製品版コードとその使用台数の記録だけです。削除を希望する場合はお問い合わせください。広告サービスが扱うデータについては、上記の各社ポリシーをご確認ください。</p>
 
 <h2>6. お問い合わせ・変更</h2>
 <p>お問い合わせ：<b><a href="mailto:hiyuu@kami-tools-box.com">hiyuu@kami-tools-box.com</a></b><br>このポリシーを変更する場合は、このページで告知します。</p>
@@ -43,21 +50,28 @@
 <hr>
 
 <h1>Privacy Policy (Underworld Civilization)</h1>
-<p class="muted">Last updated: November 28, 2026</p>
+<p class="muted">Last updated: November 29, 2026</p>
 <p>This policy explains what information the game "Underworld Civilization" (無限地下文明, the "App") handles. Operator: <b>KOJINKAIHATSU STUDIO</b></p>
 <h2>1. Data stored by the App</h2>
-<p>Game progress (saves, settings, achievements, language choice) is stored only on your device and is never sent to the operator. There are no accounts, and the operator does not collect your name, email address or phone number.</p>
+<p>Game progress (saves, settings, achievements, language choice) is stored on your device. There are no accounts, and the operator does not collect your name, email address or phone number.</p>
+<p>Data is sent to the operator's server (running on Cloudflare Workers) only when you choose one of these:</p>
+<ul>
+<li><b>Data transfer</b>: when you press "Issue code", your save data is sent. It is deleted once received on the new device, or after 7 days.</li>
+<li><b>Full-game code</b>: when you enter a code, the code and a device ID (converted into a form that cannot be reversed) are sent, only to count how many devices use the code (up to 3).</li>
+</ul>
+<p>The server does not keep access logs such as IP addresses.</p>
 <h2>2. Ads (rewarded ads)</h2>
 <p>In the free trial, a video ad is shown only when you choose "Watch an ad to continue". Ads are served by Unity Technologies' LevelPlay service (including ad networks such as Unity Ads).</p>
 <p>To deliver and measure ads and to prevent fraud, these services may collect your device's advertising ID, IP address, device and OS type, approximate location (country/region) and records of ad views and interactions. See the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>. You can reset your advertising ID or turn off personalized ads in your device settings. No ads are shown after you buy the full game.</p>
-<h2>3. Buying the full game (in-app purchase)</h2>
-<p>The full game is bought through a Google Play in-app purchase. Payments are processed by Google Play; the operator never receives your payment information. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<h2>3. Buying the full game</h2>
+<p>On Android, the full game is bought through a Google Play in-app purchase, processed by Google Play (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>).</p>
+<p>In a browser, a full-game code can be bought through the payment service Stripe, which processes the payment (<a href="https://stripe.com/privacy">Stripe Privacy Policy</a>). The operator only learns whether the payment was completed and never receives your card number or other payment information.</p>
 <h2>Browser version</h2>
 <p>The browser version (https://kami-tools-box.com/underworld-civilization/) is a free trial with no ads. Progress is stored only in your browser (IndexedDB). The hosting service (GitHub Pages) may keep standard access logs (such as IP addresses).</p>
 <h2>4. Children</h2>
 <p>The App is intended for players aged 13 and over. We do not knowingly collect information from children under 13. Minors should get a parent's permission before making a purchase.</p>
 <h2>5. Deleting data</h2>
-<p>Uninstalling the App removes all data from your device. The operator stores no data about you. For data handled by the ad services, see their policies above.</p>
+<p>Uninstalling the App removes all data from your device. The operator keeps only full-game codes and how many devices used them; contact us to have yours deleted. For data handled by the ad services, see their policies above.</p>
 <h2>6. Contact and changes</h2>
 <p>Contact: <b><a href="mailto:hiyuu@kami-tools-box.com">hiyuu@kami-tools-box.com</a></b><br>Changes to this policy will be posted on this page.</p>
 </main></body>
