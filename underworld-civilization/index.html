@@ -17,6 +17,24 @@
     <meta name="twitter:image" content="https://kami-tools-box.com/underworld-civilization/og.png">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+      <script>
+      // スマホのアプリ内ブラウザ（X などから開いたとき）では、センサーの権限確認が失敗して、Unity が止まってしまう。
+      // 失敗したら「許可なし」として扱い、ゲームは止めずに続ける。
+      (function () {
+        try {
+          var p = navigator.permissions;
+          if (!p || !p.query) return;
+          var query = p.query.bind(p);
+          p.query = function (desc) {
+            try {
+              return query(desc).catch(function () { return { state: "denied" }; });
+            } catch (e) {
+              return Promise.resolve({ state: "denied" });
+            }
+          };
+        } catch (e) { }
+      })();
+    </script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
