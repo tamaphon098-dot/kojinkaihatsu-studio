@@ -35,6 +35,65 @@
         } catch (e) { }
       })();
     </script>
+  <!-- UW mobile guard -->
+    <style>
+      /* スマホ：ブラウザ自体の拡大・引っぱって再読み込み・文字選択を止め、指の操作をゲームだけに渡す */
+      @media (pointer: coarse) {
+        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none;
+          -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background: #1a1612; }
+        #unity-canvas { touch-action: none; }
+      }
+      /* 縦向きのときは「横向きにしてください」を重ねる */
+      #uw-rotate { display: none; position: fixed; inset: 0; z-index: 9999; background: #1a1612; color: #f2e8d4;
+        font: bold 19px/1.7 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; text-align: center;
+        align-items: center; justify-content: center; flex-direction: column; padding: 24px; box-sizing: border-box; }
+      #uw-rotate .icon { font-size: 64px; display: inline-block; animation: uwrot 1.8s ease-in-out infinite; }
+      #uw-rotate .sub { font-size: 14px; font-weight: normal; color: #b9b0a4; margin-top: 8px; }
+      #uw-rotate button { margin-top: 22px; background: none; border: 1px solid #6b5b48; color: #b9b0a4; font-size: 14px; padding: 8px 16px; border-radius: 8px; }
+      @keyframes uwrot { 0%, 30% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
+      @media (orientation: portrait) and (pointer: coarse) { #uw-rotate:not(.closed) { display: flex; } }
+    </style>
+    <script>
+      (function () {
+        // 止めなくてよい失敗（権限の確認・全画面・向きの固定など）で、Unity がエラー画面を出してゲームを止めないようにする
+        window.addEventListener("unhandledrejection", function (e) {
+          console.warn("UW: 止めずに続けた失敗", e.reason);
+          e.preventDefault(); e.stopImmediatePropagation();
+        }, true);
+        // iPhone の2本指でのページ拡大を止める（ゲームの中の拡大はそのまま使える）
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {
+          document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+        });
+        // ダブルタップでのページ拡大を止める
+        var last = 0;
+        document.addEventListener("touchend", function (e) {
+          var now = Date.now(); if (now - last < 350) e.preventDefault(); last = now;
+        }, { passive: false });
+        // 初めて触ったときに、全画面と横向き固定を試す（できないブラウザでは何もしない）
+        function tryLandscape() {
+          try {
+            var el = document.documentElement;
+            var p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: "hide" }) : null;
+            Promise.resolve(p).then(function () {
+              if (screen.orientation && screen.orientation.lock) return screen.orientation.lock("landscape");
+            }).catch(function () { });
+          } catch (e) { }
+        }
+        if (window.matchMedia && matchMedia("(pointer: coarse)").matches)
+          document.addEventListener("touchend", tryLandscape, { once: true });
+        // 縦向きの案内を出す（「このまま遊ぶ」で閉じられる）
+        document.addEventListener("DOMContentLoaded", function () {
+          var d = document.createElement("div");
+          d.id = "uw-rotate";
+          d.innerHTML = '<div class="icon">📱</div><div>スマホを横向きにしてください</div>'
+            + '<div class="sub">Please turn your phone sideways<br>回転しないときは、画面の回転ロックをオフにしてください</div>'
+            + '<button type="button">このまま遊ぶ / Play anyway</button>';
+          d.querySelector("button").addEventListener("click", function () { d.className = "closed"; });
+          document.body.appendChild(d);
+        });
+      })();
+    </script>
+<!-- /UW mobile guard -->
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
