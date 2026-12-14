@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="ja">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | 絶対に開かない瓶 体験版</title>
+    <title>絶対に開かない瓶</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -20,7 +20,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">絶対に開かない瓶 体験版</div>
+        <div id="unity-build-title">絶対に開かない瓶</div>
       </div>
     </div>
     <script>
@@ -60,7 +60,7 @@
         codeUrl: buildUrl + "/web.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "ThisJar",
-        productName: "絶対に開かない瓶 体験版",
+        productName: "絶対に開かない瓶",
         productVersion: "1.0.0",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
@@ -104,8 +104,8 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1280px";
-        canvas.style.height = "720px";
+        canvas.style.width = "min(1280px, 100vw, calc((100vh - 38px) * 16 / 9))";
+        canvas.style.height = "calc(min(1280px, 100vw, calc((100vh - 38px) * 16 / 9)) * 9 / 16)";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
