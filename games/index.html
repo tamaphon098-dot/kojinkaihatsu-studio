@@ -6,10 +6,10 @@
 <title>HIYAI のゲーム | 個人開発</title>
 <meta name="description" content="個人でゲームを作っている HIYAI の作品まとめ。ブラウザですぐ遊べます。新作は X でお知らせ。">
 <meta property="og:title" content="HIYAI のゲーム">
-<meta property="og:description" content="ジャム瓶が開かない、町がぬいぐるみに埋まる。個人開発の変なゲームを集めました。">
+<meta property="og:description" content="クレーンゲームが無料で練習し放題、ジャム瓶が開かない。個人開発のゲームを集めました。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kami-tools-box.com/games/">
-<meta property="og:image" content="https://kami-tools-box.com/games/img/jar.jpg">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzMzODgxNDUzLmpwZw==/original/44bKEq.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@HIYAIxsst">
 <style>
@@ -29,13 +29,13 @@
   .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
   .card{display:flex;flex-direction:column;background:#151c38;border:1px solid #2a3360;border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
   .card:hover{transform:translateY(-6px);border-color:#7c8cff;box-shadow:0 14px 30px rgba(80,100,255,.35)}
-  .card.new{grid-column:1/-1}
+  .top{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));margin-bottom:20px}
   .pic{display:block;aspect-ratio:16/9;background:#222b52 center/cover no-repeat}
   .pic.icon{background-size:auto 70%}
   .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
   .tag{font-size:12px;color:#7ee2b8}
   h2{font-size:19px}
-  .new h2{font-size:26px}
+  .new h2{font-size:24px}
   .body p{color:#aab4da;font-size:14px;flex:1}
   .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .play{background:linear-gradient(90deg,#4f7cff,#a45cff);border-radius:999px;padding:8px 26px;font-weight:700;font-size:14px}
@@ -43,6 +43,7 @@
   .share:hover{border-color:#fff;color:#fff}
   .bottom{margin-top:48px;text-align:center;background:#151c38;border:1px solid #3a467c;border-radius:16px;padding:32px 16px}
   .bottom p{color:#aab4da}
+  @media (max-width:420px){.top{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.card,.btn{transition:none}.card:hover,.btn:hover{transform:none}}
 </style>
 </head>
@@ -54,6 +55,7 @@
     <div class="follow" data-follow></div>
   </header>
 
+  <div class="grid top" id="top"></div>
   <div class="grid" id="grid"></div>
 
   <section class="bottom">
@@ -69,6 +71,9 @@
 
   // itch にページを公開したら、その作品の itch にアドレスを入れる（入れると「遊ぶ」の行き先が itch になる）
   const GAMES = [
+    { itch: "https://hiyuu0908.itch.io/muryou-gecen", url: "", img: "https://img.itch.zone/aW1nLzMzODgxNDUzLmpwZw==/original/44bKEq.jpg", isNew: true,
+      tag: "新作・ブラウザ・無料", title: "無料ゲーセン",
+      text: "本物の台を調べて作ったクレーンゲーム13台と、格闘ゲーム。お金は減らないので、取れるまで練習できます。" },
     { itch: "", url: "jar/", img: "img/jar.jpg", isNew: true, tag: "新作・無料・約30分", title: "絶対に開かない瓶",
       text: "朝のジャム瓶のフタが、どうしても開かない。普段まじめな大人が、瓶1本にだけ大人げなくなります。" },
     { itch: "https://hiyuu0908.itch.io/machigoto-crane", url: "", img: "https://img.itch.zone/aW1nLzMzNzg2NTQ2LnBuZw==/original/n5i7EI.png",
@@ -109,7 +114,7 @@
       link("share", "X で紹介する", "https://x.com/intent/post?" + new URLSearchParams({ text: `「${g.title}」${g.text} @${X_NAME}`, url: shareUrl })));
     body.append(el("span", "tag", g.tag), el("h2", "", g.title), el("p", "", g.text), row);
     card.append(pic, body);
-    document.getElementById("grid").append(card);
+    document.getElementById(g.isNew ? "top" : "grid").append(card);
   }
 
   for (const box of document.querySelectorAll("[data-follow]")) {
