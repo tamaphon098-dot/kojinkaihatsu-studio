@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遊べるゲーム | 個人開発スタジオ</title>
+<meta name="description" content="個人開発スタジオの、ブラウザで今すぐ遊べるゲーム一覧。">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0b1022;color:#eef1ff;font-family:system-ui,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;line-height:1.7;padding:32px 16px 64px}
+  main{max-width:960px;margin:0 auto}
+  a{color:inherit;text-decoration:none}
+  .back{color:#8fa0d8;font-size:14px}
+  h1{font-size:clamp(28px,6vw,44px);margin:12px 0 4px}
+  .lead{color:#aab4da;margin-bottom:28px}
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{display:flex;flex-direction:column;background:#151c38;border:1px solid #2a3360;border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);border-color:#7c8cff;box-shadow:0 14px 30px rgba(80,100,255,.35)}
+  .pic{aspect-ratio:16/9;background:#222b52 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px}
+  .body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  h2{font-size:19px}
+  .body p{color:#aab4da;font-size:14px;flex:1}
+  .play{align-self:flex-start;background:linear-gradient(90deg,#4f7cff,#a45cff);border-radius:999px;padding:6px 20px;font-weight:700;font-size:14px}
+  .tag{font-size:12px;color:#7ee2b8}
+  .jump{color:#ffd27a;font-weight:700;white-space:nowrap}
+  #support{margin-top:44px;text-align:center;background:#151c38;border:1px solid #3a467c;border-radius:16px;padding:28px 16px}
+  #support p{color:#aab4da;margin-top:6px}
+  #links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  #links a{background:linear-gradient(90deg,#ff8a4f,#ff4f8b);border-radius:999px;padding:12px 30px;font-weight:700}
+  #support .soon{font-size:13px}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← 個人開発スタジオ トップ</a>
+  <h1>遊べるゲーム</h1>
+  <p class="lead">全部ブラウザで、ダウンロードなしで遊べます。 <a class="jump" href="#support">この開発者を応援する ↓</a></p>
+
+  <div class="grid">
+    <a class="card" href="jar/">
+      <div class="pic" style="background-image:url('jar-thumb.jpg')"></div>
+      <div class="body">
+        <span class="tag">新作・無料</span>
+        <h2>絶対に開かない瓶</h2>
+        <p>朝のジャム瓶のフタが、どうしても開かない。約30分。全部遊ぶにはパソコン向けです（スマホは第1段階まで）。</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://kami-tools-box.com/kingyo-sukui/">
+      <div class="pic" style="background-image:url('https://kami-tools-box.com/kingyo-sukui/og.png')"></div>
+      <div class="body">
+        <span class="tag">ドット絵・無料</span>
+        <h2>金魚すくい、やりすぎた。</h2>
+        <p>金魚1匹から、海そのものまで。すくいすぎるゲームです。</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://kami-tools-box.com/underworld-civilization/">
+      <div class="pic" style="background-image:url('https://kami-tools-box.com/underworld-civilization/og.png')"></div>
+      <div class="body">
+        <span class="tag">文明シム・体験版</span>
+        <h2>無限地下文明</h2>
+        <p>地下に逃れ、掘り、育て、灰の地上を取り戻します。</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://tamaphon098-dot.github.io/warakara-uchu/">
+      <div class="pic" style="background-image:url('https://tamaphon098-dot.github.io/warakara-uchu/img/bg0.webp')"></div>
+      <div class="body">
+        <span class="tag">物々交換ローグライク</span>
+        <h2>わらから宇宙へ</h2>
+        <p>わら1本から、宇宙を目指して交換を続けます。</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://kami-tools-box.com/revolution-legion/">
+      <div class="pic" style="background-image:url('https://kami-tools-box.com/revolution-legion/store/og.png')"></div>
+      <div class="body">
+        <span class="tag">ドット絵の放置RPG</span>
+        <h2>REVOLUTION LEGION</h2>
+        <p>放っておいても進む軍団を、強くしていきます。</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://tamaphon098-dot.github.io/gravity-cube/">
+      <div class="pic" style="background-image:url('https://tamaphon098-dot.github.io/gravity-cube/og.png')"></div>
+      <div class="body">
+        <span class="tag">3Dパズル・体験版</span>
+        <h2>グラビティ・キューブ</h2>
+        <p>重力を切り替えて解きます。最後の17手まで解けますか？</p>
+        <span class="play">遊ぶ</span>
+      </div>
+    </a>
+  </div>
+
+  <section id="support">
+    <h2>この開発者を応援する</h2>
+    <p>ゲームは無料で遊べます。楽しめたら、応援してもらえると次を作る力になります。</p>
+    <div id="links"></div>
+    <p class="soon" id="soon">応援の受け付けは準備中です。</p>
+  </section>
+</main>
+<script>
+  // 応援の受け付けページと X のアドレスが決まったら、ここに入れる（空の間はボタンを出さない）
+  const DONATE_URL = "";
+  const X_URL = "";
+  for (const [url, label] of [[DONATE_URL, "この開発者を応援する"], [X_URL, "X をフォローする"]]) {
+    if (!url) continue;
+    const a = document.createElement("a");
+    a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
+    document.getElementById("links").appendChild(a);
+  }
+  if (DONATE_URL) document.getElementById("soon").remove();
+</script>
+</body>
+</html>
